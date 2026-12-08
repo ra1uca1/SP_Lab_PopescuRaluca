@@ -33,7 +33,7 @@ public class ItemController {
 
     @PostMapping("/scores")
     public Item addScore(@PathVariable Integer roundId, @RequestBody Map<String, String> body) {
-        return attach(roundId, new Score(Integer.valueOf(body.get("points"))));
+        return attach(roundId, new Score(body.get("player"), Integer.valueOf(body.get("points"))));
     }
 
     @PostMapping("/durations")
